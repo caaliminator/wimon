@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or dataset, please cite the paper below."
+title: "WiMon-CSUCC: code and synthetic dataset"
+authors:
+  - family-names: Sevilla
+    given-names: Rencel B.
+    affiliation: "Department of Information Technology, Caraga State University"
+  - family-names: Caalim
+    given-names: Joshua A.
+    affiliation: "Department of Information Technology, Caraga State University"
+  - family-names: Griño
+    given-names: Federico M.
+    affiliation: "Department of Information Technology, Caraga State University"
+license: MIT
+repository-code: "https://github.com/caaliminator/wimon"
+version: "1.0.0"
+date-released: "2026-12-20"
+preferred-citation:
+  type: conference-paper
+  title: "WiMon: Client-Side IoT Sensing and Machine Learning for Campus Wi-Fi Monitoring and Planning"
+  authors:
+    - family-names: Sevilla
+      given-names: Rencel B.
+    - family-names: Caalim
+      given-names: Joshua A.
+    - family-names: Griño
+      given-names: Federico M.
+  collection-title: "3rd International Conference on Emerging Technologies and Innovation for Sustainability (EmergIN 2027)"
+  year: 2027

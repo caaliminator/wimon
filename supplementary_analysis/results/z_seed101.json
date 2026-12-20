@@ -1,0 +1,47 @@
+{
+ "seed101.db": {
+  "per_type": {
+   "AP_OFF": {
+    "n": 24,
+    "zscore": 0.9583333333333334,
+    "fixed": 1.0
+   },
+   "CONGESTION": {
+    "n": 27,
+    "zscore": 0.9629629629629629,
+    "fixed": 0.8888888888888888
+   },
+   "INTERFERENCE": {
+    "n": 9,
+    "zscore": 0.8888888888888888,
+    "fixed": 1.0
+   },
+   "UPSTREAM": {
+    "n": 60,
+    "zscore": 0.9,
+    "fixed": 0.05
+   }
+  },
+  "test_pos": 120,
+  "label_mix": {
+   "train": {
+    "UPSTREAM": 165,
+    "CONGESTION": 126,
+    "INTERFERENCE": 94,
+    "AP_OFF": 53
+   },
+   "val": {
+    "UPSTREAM": 33,
+    "AP_OFF": 23,
+    "CONGESTION": 23,
+    "INTERFERENCE": 20
+   },
+   "test": {
+    "UPSTREAM": 60,
+    "CONGESTION": 27,
+    "AP_OFF": 24,
+    "INTERFERENCE": 9
+   }
+  }
+ }
+}

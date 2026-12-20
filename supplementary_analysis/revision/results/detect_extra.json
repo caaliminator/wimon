@@ -1,0 +1,538 @@
+{
+ "7": {
+  "window": {
+   "fixed": {
+    "f1": 0.8320000000000001,
+    "p": 0.9811320754716981,
+    "r": 0.7222222222222222
+   },
+   "zscore": {
+    "f1": 0.9787234042553191,
+    "p": 1.0,
+    "r": 0.9583333333333334
+   },
+   "iforest": {
+    "f1": 0.8251748251748252,
+    "p": 0.8309859154929577,
+    "r": 0.8194444444444444
+   }
+  },
+  "extra": {
+   "iforest_untuned_test": {
+    "f1": 0.7558139534883721,
+    "p": 0.65,
+    "r": 0.9027777777777778
+   },
+   "zscore_tuned_cut": 3.25,
+   "zscore_tuned_test": {
+    "f1": 0.9859154929577464,
+    "p": 1.0,
+    "r": 0.9722222222222222
+   },
+   "zscore_val_f1_at_3_5": 0.9680365296803652,
+   "zscore_val_f1_best": 0.9773755656108597
+  },
+  "event": {
+   "fixed": {
+    "events": 14,
+    "detected": 11,
+    "median_delay_min": 14.986372208595276,
+    "fa_episodes": 1,
+    "fa_per_node_day": 0.026468155500413565,
+    "by_type": {
+     "CONGESTION": [
+      5,
+      5
+     ],
+     "AP_OFF": [
+      3,
+      3
+     ],
+     "UPSTREAM": [
+      3,
+      6
+     ]
+    }
+   },
+   "zscore": {
+    "events": 14,
+    "detected": 14,
+    "median_delay_min": 14.918285896380741,
+    "fa_episodes": 0,
+    "fa_per_node_day": 0.0,
+    "by_type": {
+     "CONGESTION": [
+      5,
+      5
+     ],
+     "AP_OFF": [
+      3,
+      3
+     ],
+     "UPSTREAM": [
+      6,
+      6
+     ]
+    }
+   },
+   "iforest": {
+    "events": 14,
+    "detected": 13,
+    "median_delay_min": 18.37329295873642,
+    "fa_episodes": 10,
+    "fa_per_node_day": 0.26468155500413565,
+    "by_type": {
+     "CONGESTION": [
+      4,
+      5
+     ],
+     "AP_OFF": [
+      3,
+      3
+     ],
+     "UPSTREAM": [
+      6,
+      6
+     ]
+    }
+   }
+  },
+  "test_days": 12.59375
+ },
+ "11": {
+  "window": {
+   "fixed": {
+    "f1": 0.7032967032967032,
+    "p": 0.9552238805970149,
+    "r": 0.5565217391304348
+   },
+   "zscore": {
+    "f1": 0.9150943396226415,
+    "p": 1.0,
+    "r": 0.8434782608695652
+   },
+   "iforest": {
+    "f1": 0.8202764976958524,
+    "p": 0.8725490196078431,
+    "r": 0.7739130434782608
+   }
+  },
+  "extra": {
+   "iforest_untuned_test": {
+    "f1": 0.8205128205128206,
+    "p": 0.8067226890756303,
+    "r": 0.8347826086956521
+   },
+   "zscore_tuned_cut": 2.75,
+   "zscore_tuned_test": {
+    "f1": 0.944954128440367,
+    "p": 1.0,
+    "r": 0.8956521739130435
+   },
+   "zscore_val_f1_at_3_5": 0.9257142857142857,
+   "zscore_val_f1_best": 0.9438202247191011
+  },
+  "event": {
+   "fixed": {
+    "events": 19,
+    "detected": 13,
+    "median_delay_min": 17.180428342024484,
+    "fa_episodes": 3,
+    "fa_per_node_day": 0.0794044665012407,
+    "by_type": {
+     "AP_OFF": [
+      2,
+      2
+     ],
+     "UPSTREAM": [
+      6,
+      12
+     ],
+     "CONGESTION": [
+      3,
+      3
+     ],
+     "INTERFERENCE": [
+      2,
+      2
+     ]
+    }
+   },
+   "zscore": {
+    "events": 19,
+    "detected": 19,
+    "median_delay_min": 17.180428342024484,
+    "fa_episodes": 0,
+    "fa_per_node_day": 0.0,
+    "by_type": {
+     "AP_OFF": [
+      2,
+      2
+     ],
+     "UPSTREAM": [
+      12,
+      12
+     ],
+     "CONGESTION": [
+      3,
+      3
+     ],
+     "INTERFERENCE": [
+      2,
+      2
+     ]
+    }
+   },
+   "iforest": {
+    "events": 19,
+    "detected": 19,
+    "median_delay_min": 17.180428342024484,
+    "fa_episodes": 9,
+    "fa_per_node_day": 0.23821339950372208,
+    "by_type": {
+     "AP_OFF": [
+      2,
+      2
+     ],
+     "UPSTREAM": [
+      12,
+      12
+     ],
+     "CONGESTION": [
+      3,
+      3
+     ],
+     "INTERFERENCE": [
+      2,
+      2
+     ]
+    }
+   }
+  },
+  "test_days": 12.59375
+ },
+ "23": {
+  "window": {
+   "fixed": {
+    "f1": 0.8275862068965516,
+    "p": 0.9767441860465116,
+    "r": 0.717948717948718
+   },
+   "zscore": {
+    "f1": 0.945945945945946,
+    "p": 1.0,
+    "r": 0.8974358974358975
+   },
+   "iforest": {
+    "f1": 0.889795918367347,
+    "p": 0.8515625,
+    "r": 0.9316239316239316
+   }
+  },
+  "extra": {
+   "iforest_untuned_test": {
+    "f1": 0.8799999999999999,
+    "p": 0.8270676691729323,
+    "r": 0.9401709401709402
+   },
+   "zscore_tuned_cut": 2.25,
+   "zscore_tuned_test": {
+    "f1": 0.9535864978902954,
+    "p": 0.9416666666666667,
+    "r": 0.9658119658119658
+   },
+   "zscore_val_f1_at_3_5": 0.9435483870967742,
+   "zscore_val_f1_best": 0.9689922480620156
+  },
+  "event": {
+   "fixed": {
+    "events": 15,
+    "detected": 13,
+    "median_delay_min": 15.021354750792186,
+    "fa_episodes": 2,
+    "fa_per_node_day": 0.05293631100082713,
+    "by_type": {
+     "INTERFERENCE": [
+      4,
+      4
+     ],
+     "AP_OFF": [
+      4,
+      4
+     ],
+     "UPSTREAM": [
+      4,
+      6
+     ],
+     "CONGESTION": [
+      1,
+      1
+     ]
+    }
+   },
+   "zscore": {
+    "events": 15,
+    "detected": 15,
+    "median_delay_min": 18.76574396689733,
+    "fa_episodes": 0,
+    "fa_per_node_day": 0.0,
+    "by_type": {
+     "INTERFERENCE": [
+      4,
+      4
+     ],
+     "AP_OFF": [
+      4,
+      4
+     ],
+     "UPSTREAM": [
+      6,
+      6
+     ],
+     "CONGESTION": [
+      1,
+      1
+     ]
+    }
+   },
+   "iforest": {
+    "events": 15,
+    "detected": 15,
+    "median_delay_min": 16.533911049365997,
+    "fa_episodes": 14,
+    "fa_per_node_day": 0.3705541770057899,
+    "by_type": {
+     "INTERFERENCE": [
+      4,
+      4
+     ],
+     "AP_OFF": [
+      4,
+      4
+     ],
+     "UPSTREAM": [
+      6,
+      6
+     ],
+     "CONGESTION": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "test_days": 12.59375
+ },
+ "42": {
+  "window": {
+   "fixed": {
+    "f1": 0.7071823204419888,
+    "p": 0.9552238805970149,
+    "r": 0.5614035087719298
+   },
+   "zscore": {
+    "f1": 0.9395348837209303,
+    "p": 1.0,
+    "r": 0.8859649122807017
+   },
+   "iforest": {
+    "f1": 0.7582938388625592,
+    "p": 0.8247422680412371,
+    "r": 0.7017543859649122
+   }
+  },
+  "extra": {
+   "iforest_untuned_test": {
+    "f1": 0.7488584474885845,
+    "p": 0.780952380952381,
+    "r": 0.7192982456140351
+   },
+   "zscore_tuned_cut": 2.75,
+   "zscore_tuned_test": {
+    "f1": 0.9545454545454546,
+    "p": 0.9905660377358491,
+    "r": 0.9210526315789473
+   },
+   "zscore_val_f1_at_3_5": 0.9457364341085273,
+   "zscore_val_f1_best": 0.9696969696969697
+  },
+  "event": {
+   "fixed": {
+    "events": 15,
+    "detected": 10,
+    "median_delay_min": 18.22460302710533,
+    "fa_episodes": 3,
+    "fa_per_node_day": 0.0794044665012407,
+    "by_type": {
+     "UPSTREAM": [
+      1,
+      6
+     ],
+     "INTERFERENCE": [
+      5,
+      5
+     ],
+     "CONGESTION": [
+      4,
+      4
+     ]
+    }
+   },
+   "zscore": {
+    "events": 15,
+    "detected": 15,
+    "median_delay_min": 18.70543580452601,
+    "fa_episodes": 0,
+    "fa_per_node_day": 0.0,
+    "by_type": {
+     "UPSTREAM": [
+      6,
+      6
+     ],
+     "INTERFERENCE": [
+      5,
+      5
+     ],
+     "CONGESTION": [
+      4,
+      4
+     ]
+    }
+   },
+   "iforest": {
+    "events": 15,
+    "detected": 13,
+    "median_delay_min": 19.03421771923701,
+    "fa_episodes": 13,
+    "fa_per_node_day": 0.34408602150537637,
+    "by_type": {
+     "UPSTREAM": [
+      4,
+      6
+     ],
+     "INTERFERENCE": [
+      5,
+      5
+     ],
+     "CONGESTION": [
+      4,
+      4
+     ]
+    }
+   }
+  },
+  "test_days": 12.59375
+ },
+ "101": {
+  "window": {
+   "fixed": {
+    "f1": 0.6629834254143646,
+    "p": 0.9836065573770492,
+    "r": 0.5
+   },
+   "zscore": {
+    "f1": 0.961038961038961,
+    "p": 1.0,
+    "r": 0.925
+   },
+   "iforest": {
+    "f1": 0.7000000000000001,
+    "p": 0.875,
+    "r": 0.5833333333333334
+   }
+  },
+  "extra": {
+   "iforest_untuned_test": {
+    "f1": 0.7615062761506276,
+    "p": 0.7647058823529411,
+    "r": 0.7583333333333333
+   },
+   "zscore_tuned_cut": 3.0,
+   "zscore_tuned_test": {
+    "f1": 0.9787234042553191,
+    "p": 1.0,
+    "r": 0.9583333333333334
+   },
+   "zscore_val_f1_at_3_5": 0.96875,
+   "zscore_val_f1_best": 0.979381443298969
+  },
+  "event": {
+   "fixed": {
+    "events": 14,
+    "detected": 9,
+    "median_delay_min": 14.265235201517742,
+    "fa_episodes": 1,
+    "fa_per_node_day": 0.026468155500413565,
+    "by_type": {
+     "CONGESTION": [
+      4,
+      4
+     ],
+     "INTERFERENCE": [
+      1,
+      1
+     ],
+     "AP_OFF": [
+      3,
+      3
+     ],
+     "UPSTREAM": [
+      1,
+      6
+     ]
+    }
+   },
+   "zscore": {
+    "events": 14,
+    "detected": 14,
+    "median_delay_min": 15.327517580986022,
+    "fa_episodes": 0,
+    "fa_per_node_day": 0.0,
+    "by_type": {
+     "CONGESTION": [
+      4,
+      4
+     ],
+     "INTERFERENCE": [
+      1,
+      1
+     ],
+     "AP_OFF": [
+      3,
+      3
+     ],
+     "UPSTREAM": [
+      6,
+      6
+     ]
+    }
+   },
+   "iforest": {
+    "events": 14,
+    "detected": 14,
+    "median_delay_min": 18.738604487975437,
+    "fa_episodes": 7,
+    "fa_per_node_day": 0.18527708850289495,
+    "by_type": {
+     "CONGESTION": [
+      4,
+      4
+     ],
+     "INTERFERENCE": [
+      1,
+      1
+     ],
+     "AP_OFF": [
+      3,
+      3
+     ],
+     "UPSTREAM": [
+      6,
+      6
+     ]
+    }
+   }
+  },
+  "test_days": 12.59375
+ }
+}

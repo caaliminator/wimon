@@ -1,0 +1,41 @@
+{
+ "seed42.db": {
+  "per_type": {
+   "CONGESTION": {
+    "n": 32,
+    "zscore": 1.0,
+    "fixed": 0.875
+   },
+   "INTERFERENCE": {
+    "n": 37,
+    "zscore": 0.8918918918918919,
+    "fixed": 0.9459459459459459
+   },
+   "UPSTREAM": {
+    "n": 45,
+    "zscore": 0.8,
+    "fixed": 0.022222222222222223
+   }
+  },
+  "test_pos": 114,
+  "label_mix": {
+   "train": {
+    "UPSTREAM": 279,
+    "CONGESTION": 112,
+    "AP_OFF": 70,
+    "INTERFERENCE": 57
+   },
+   "val": {
+    "CONGESTION": 29,
+    "INTERFERENCE": 15,
+    "AP_OFF": 12,
+    "UPSTREAM": 12
+   },
+   "test": {
+    "UPSTREAM": 45,
+    "INTERFERENCE": 37,
+    "CONGESTION": 32
+   }
+  }
+ }
+}

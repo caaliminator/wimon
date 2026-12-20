@@ -1,0 +1,59 @@
+/* WiMon-CSUCC additions on top of the shared stylesheet (same tokens and components). */
+:root { --good: var(--safe); --warn: var(--rogue); --bad: var(--evil); --series-1: #0a6b3a; --series-2: #3f6ad8; --series-3: #c77700; --series-4: #8a3ab9; }
+
+.boot { margin: 0; padding: 9px 22px; background: var(--green-100); color: var(--green-900); font: 500 13px var(--sans); border-bottom: 1px solid var(--line-2); display: flex; gap: 10px; align-items: center; }
+.boot.err { background: #fde8ea; color: #7d1420; }
+.boot .spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--green-600); border-top-color: transparent; animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toolbar.tight { margin-bottom: 8px; }
+.chart-box { position: relative; width: 100%; height: 300px; }
+.chart-box.tall { height: 380px; }
+.chart-box canvas { width: 100%; height: 100%; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-2); margin-top: 6px; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.chart-legend i.box { height: 10px; width: 14px; opacity: .45; }
+.chart-legend i.dash { background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px); height: 2px; }
+
+/* node cards */
+.node-cards { display: flex; flex-direction: column; gap: 8px; }
+.ncard { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; border: 1px solid var(--line); border-left: 4px solid var(--sc, var(--safe)); border-radius: 7px; padding: 9px 12px; background: var(--panel-2); cursor: pointer; }
+.ncard:hover { border-color: var(--line-2); border-left-color: var(--sc, var(--safe)); }
+.ncard.NORMAL { --sc: var(--safe); } .ncard.DEGRADED { --sc: var(--rogue); } .ncard.OFFLINE { --sc: var(--evil); } .ncard.NEVER { --sc: #a3b3aa; } .ncard.ONLINE { --sc: var(--safe); }
+.ncard h4 { margin: 0; font: 600 13.5px var(--label); }
+.ncard h4 small { font-weight: 500; color: var(--muted); margin-left: 6px; }
+.ncard .nvals { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; font: 12px var(--label); color: var(--text-2); grid-column: 1 / -1; }
+.ncard .nvals b { color: var(--text); font-weight: 600; }
+.ncard .nvals span { display: inline-flex; flex-direction: column; }
+.ncard .nvals small { font-size: 10px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+.spark { width: 100%; height: 26px; display: block; }
+
+/* cause + severity badges */
+.badge.cause-WEAK_SIGNAL, .badge.cause-INTERFERENCE { color: #7a4600; border-color: color-mix(in srgb, var(--rogue) 45%, transparent); background: var(--rogue-soft); }
+.badge.cause-UPSTREAM { color: #20449c; border-color: #aebfe9; background: #eaf0fc; }
+.badge.cause-CONGESTION { color: #6a2a93; border-color: #d4b5e8; background: #f3eafa; }
+.badge.cause-UNEXPLAINED { color: var(--muted); }
+.badge.sev-HIGH { color: var(--evil); border-color: color-mix(in srgb, var(--evil) 45%, transparent); background: var(--evil-soft); }
+.badge.sev-MEDIUM { color: #7a4600; border-color: color-mix(in srgb, var(--rogue) 45%, transparent); background: var(--rogue-soft); }
+.badge.sev-LOW { color: var(--text-2); }
+
+.rssi-scale { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 11px var(--label); color: var(--muted); }
+.rssi-scale i { flex: 1; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #8c1c2b, #d96a2b, #e8c53a, #7bc96f, #0d8a4c); max-width: 280px; }
+
+.result-tbl td, .result-tbl th { padding: 6px 8px; }
+.ap-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.ap-row:last-child { border-bottom: 0; }
+.checklist { display: flex; flex-direction: column; gap: 8px; }
+.checklist div { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 13px; align-items: start; }
+.checklist i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line-2); display: inline-block; margin-top: 1px; }
+.checklist .done i { background: var(--safe); border-color: var(--safe); box-shadow: inset 0 0 0 3px #fff; }
+.checklist small { display: block; color: var(--muted); font-size: 11.5px; }
+.mono-chip { font: 11.5px var(--mono); background: var(--panel-3); padding: 1px 6px; border-radius: 4px; }
+.ghost-line { stroke: var(--muted); }
+.pop .btn-row { margin-top: 8px; }
+.mk-node { width: 24px; height: 24px; border-radius: 50%; border: 3px solid #fff; background: var(--safe); box-shadow: 0 1px 6px rgba(0,0,0,.45); display: grid; place-items: center; color: #fff; font: 700 10px var(--label); }
+.mk-node.DEGRADED { background: var(--rogue); } .mk-node.OFFLINE { background: var(--evil); } .mk-node.NEVER { background: #8fa397; }
+.mk-bldg { background: rgba(255,255,255,.92); border: 2px solid var(--green-700); border-radius: 5px; padding: 1px 6px; font: 600 11px var(--label); color: var(--green-900); white-space: nowrap; transform: translate(-50%, -150%); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.mk-gw { width: 18px; height: 18px; border-radius: 4px; background: #3f6ad8; border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,.45); }
+.sim-flag { display: inline-block; margin-left: 6px; }

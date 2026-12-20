@@ -1,0 +1,167 @@
+{
+ "5": {
+  "random5": {
+   "Plan-aware log-distance": 3.8150320988632824,
+   "Random Forest": 5.406145898797303,
+   "Log-distance (no walls)": 6.383714840989566,
+   "IDW (k=8, p=2)": 6.551093823850006
+  },
+  "loro": {
+   "IDW (k=8, p=2)": 12.983727315714868,
+   "Log-distance (no walls)": 6.781769066424795,
+   "Plan-aware log-distance": 3.6618174993583152,
+   "Random Forest": 8.144579739899006
+  },
+  "block": {
+   "IDW (k=8, p=2)": 7.722167145284628,
+   "Log-distance (no walls)": 6.399068235628639,
+   "Plan-aware log-distance": 3.554638101266026,
+   "Random Forest": 6.437310320274539
+  },
+  "room_counts": {
+   "BIBLIO": 4,
+   "CORRIDOR": 5,
+   "GARDEN": 3,
+   "GRAD": 6,
+   "HALL": 29,
+   "LIBOFF": 4,
+   "MUSEUM": 4,
+   "PWD": 3,
+   "QUAMS": 6,
+   "STACKS": 4,
+   "TECH": 2
+  }
+ },
+ "11": {
+  "random5": {
+   "Plan-aware log-distance": 2.810294826317222,
+   "Random Forest": 4.338231148831838,
+   "IDW (k=8, p=2)": 6.795290523674709,
+   "Log-distance (no walls)": 7.6379825325751565
+  },
+  "loro": {
+   "IDW (k=8, p=2)": 12.832975710591446,
+   "Log-distance (no walls)": 8.80510699398367,
+   "Plan-aware log-distance": 3.0025118110023974,
+   "Random Forest": 8.111319356960356
+  },
+  "block": {
+   "IDW (k=8, p=2)": 11.069276230840579,
+   "Log-distance (no walls)": 7.964526501981731,
+   "Plan-aware log-distance": 2.9825764035159414,
+   "Random Forest": 7.203943695856107
+  },
+  "room_counts": {
+   "ANTE": 2,
+   "BIBLIO": 6,
+   "CORRIDOR": 11,
+   "GARDEN": 3,
+   "GRAD": 5,
+   "HALL": 23,
+   "LIBOFF": 5,
+   "MUSEUM": 5,
+   "QUAMS": 2,
+   "STACKS": 3,
+   "TECH": 5
+  }
+ },
+ "23": {
+  "random5": {
+   "Plan-aware log-distance": 3.618412156512044,
+   "Random Forest": 4.6824181990480875,
+   "IDW (k=8, p=2)": 7.063451928738835,
+   "Log-distance (no walls)": 7.072978955123581
+  },
+  "loro": {
+   "IDW (k=8, p=2)": 12.383413239813313,
+   "Log-distance (no walls)": 8.043030475545132,
+   "Plan-aware log-distance": 3.624818331549009,
+   "Random Forest": 8.536085805617272
+  },
+  "block": {
+   "IDW (k=8, p=2)": 10.736809791024028,
+   "Log-distance (no walls)": 7.234585908328274,
+   "Plan-aware log-distance": 3.559915281222617,
+   "Random Forest": 7.03107313063133
+  },
+  "room_counts": {
+   "ANTE": 3,
+   "BIBLIO": 3,
+   "CORRIDOR": 6,
+   "GARDEN": 3,
+   "GRAD": 4,
+   "HALL": 35,
+   "LIBOFF": 4,
+   "MUSEUM": 4,
+   "PWD": 2,
+   "QUAMS": 4,
+   "STACKS": 2
+  }
+ },
+ "42": {
+  "random5": {
+   "Plan-aware log-distance": 3.2322061702598055,
+   "Random Forest": 3.9736072972911627,
+   "Log-distance (no walls)": 7.551646482969077,
+   "IDW (k=8, p=2)": 7.594687727396199
+  },
+  "loro": {
+   "IDW (k=8, p=2)": 13.911515595996432,
+   "Log-distance (no walls)": 8.109579373280209,
+   "Plan-aware log-distance": 3.3710052917293227,
+   "Random Forest": 7.743404499002734
+  },
+  "block": {
+   "IDW (k=8, p=2)": 9.727784289234517,
+   "Log-distance (no walls)": 7.93915620459943,
+   "Plan-aware log-distance": 3.4731899287569377,
+   "Random Forest": 6.857872520255022
+  },
+  "room_counts": {
+   "ANTE": 2,
+   "BIBLIO": 2,
+   "CORRIDOR": 6,
+   "GARDEN": 4,
+   "GRAD": 5,
+   "HALL": 35,
+   "LIBOFF": 2,
+   "MUSEUM": 6,
+   "PWD": 1,
+   "QUAMS": 6,
+   "TECH": 1
+  }
+ },
+ "101": {
+  "random5": {
+   "Plan-aware log-distance": 3.139324451168339,
+   "Random Forest": 4.187045302587995,
+   "IDW (k=8, p=2)": 5.940291220029359,
+   "Log-distance (no walls)": 6.456657372422494
+  },
+  "loro": {
+   "IDW (k=8, p=2)": 11.955153179682771,
+   "Log-distance (no walls)": 6.617558118924589,
+   "Plan-aware log-distance": 3.322024748330187,
+   "Random Forest": 6.8216245873578805
+  },
+  "block": {
+   "IDW (k=8, p=2)": 9.225197835650942,
+   "Log-distance (no walls)": 6.483273267367071,
+   "Plan-aware log-distance": 3.101335303159436,
+   "Random Forest": 4.810403779586578
+  },
+  "room_counts": {
+   "ANTE": 1,
+   "BIBLIO": 3,
+   "CORRIDOR": 7,
+   "GARDEN": 3,
+   "GRAD": 8,
+   "HALL": 34,
+   "LIBOFF": 4,
+   "MUSEUM": 4,
+   "PWD": 1,
+   "QUAMS": 3,
+   "TECH": 2
+  }
+ }
+}

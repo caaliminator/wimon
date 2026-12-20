@@ -1,0 +1,41 @@
+{
+ "seed7.db": {
+  "per_type": {
+   "AP_OFF": {
+    "n": 18,
+    "zscore": 1.0,
+    "fixed": 1.0
+   },
+   "CONGESTION": {
+    "n": 33,
+    "zscore": 0.9393939393939394,
+    "fixed": 0.9090909090909091
+   },
+   "UPSTREAM": {
+    "n": 21,
+    "zscore": 0.9523809523809523,
+    "fixed": 0.19047619047619047
+   }
+  },
+  "test_pos": 72,
+  "label_mix": {
+   "train": {
+    "UPSTREAM": 213,
+    "INTERFERENCE": 104,
+    "CONGESTION": 78,
+    "AP_OFF": 72
+   },
+   "val": {
+    "UPSTREAM": 48,
+    "AP_OFF": 31,
+    "INTERFERENCE": 20,
+    "CONGESTION": 14
+   },
+   "test": {
+    "CONGESTION": 33,
+    "UPSTREAM": 21,
+    "AP_OFF": 18
+   }
+  }
+ }
+}

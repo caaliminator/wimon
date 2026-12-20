@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ app_name }} · Wireless Monitoring &amp; Optimization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/wimon.css">
+<link rel="icon" href="/static/img/csu-logo.png">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-overview" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0M12 12l5-5M12 3v2M3 12h2M19 12h2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3ZM12 10v5M12 17.5h.01"/></symbol>
+  <symbol id="i-series" viewBox="0 0 24 24"><path d="M3 20h18M4 16l4-5 4 3 5-8 3 4"/></symbol>
+  <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 4-6M16 8h5v5M3 21h18"/></symbol>
+  <symbol id="i-place" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></symbol>
+  <symbol id="i-sensor" viewBox="0 0 24 24"><path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 7l8 3v11M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01M2 21h20"/></symbol>
+  <symbol id="i-ml" viewBox="0 0 24 24"><path d="M6 6h.01M6 12h.01M6 18h.01M12 9h.01M12 15h.01M18 12h.01M6 6l6 3M6 12l6-3M6 12l6 3M6 18l6-3M12 9l6 3M12 15l6-3"/></symbol>
+  <symbol id="i-status" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 12 19 5M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ============================================================ RAIL -->
+  <aside class="rail" id="rail">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="/static/img/csu-logo.png" alt="Caraga State University logo" onerror="this.remove();document.getElementById('logoFallback').hidden=false">
+        <span class="mono-logo" id="logoFallback" hidden>CSU</span>
+      </div>
+      <div class="brand-text">
+        <b>WiMon<span>-CSUCC</span></b>
+        <small>Caraga State University<br>Cabadbaran Campus</small>
+      </div>
+    </div>
+
+    <div class="rail-mesh" id="railMesh" title="ESP32-C5 sensing nodes">
+      <div class="rail-mesh-head"><span>SENSING NODES</span><b id="railMeshCount">0/3</b></div>
+      <div class="rail-mesh-dots" id="railMeshDots"></div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-group">Monitor</div>
+      <button data-page="overview" class="active"><svg><use href="#i-overview"/></svg><span>Overview</span><em id="navAlerts"></em></button>
+      <button data-page="alerts"><svg><use href="#i-alert"/></svg><span>Degradation Alerts</span></button>
+      <button data-page="series"><svg><use href="#i-series"/></svg><span>Time Series &amp; Records</span></button>
+      <div class="nav-group">Predict &amp; optimize</div>
+      <button data-page="forecast"><svg><use href="#i-forecast"/></svg><span>Forecasts</span></button>
+      <button data-page="placement"><svg><use href="#i-place"/></svg><span>Coverage &amp; AP Placement</span></button>
+      <div class="nav-group">Sensing network</div>
+      <button data-page="nodes"><svg><use href="#i-sensor"/></svg><span>Nodes &amp; Server</span></button>
+      <button data-page="buildings"><svg><use href="#i-building"/></svg><span>Site &amp; Floor Plan</span></button>
+      <div class="nav-group">Analytics</div>
+      <button data-page="ml"><svg><use href="#i-ml"/></svg><span>Machine Learning</span></button>
+      <div class="nav-group">System</div>
+      <button data-page="status"><svg><use href="#i-status"/></svg><span>System Status</span></button>
+      <button data-page="settings"><svg><use href="#i-settings"/></svg><span>Settings &amp; Data</span></button>
+    </nav>
+
+    <div class="rail-foot">
+      <span>Wireless Monitoring &amp; Optimization</span>
+      <small>v{{ version }} · sense · predict · advise</small>
+    </div>
+  </aside>
+
+  <!-- ============================================================ MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn rail-toggle" id="railToggle" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+      <div class="topbar-title">
+        <div class="crumb" id="crumb">MONITOR</div>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="live-pill" id="livePill"><i></i><span id="liveText">Connecting…</span></div>
+        <select class="autoscan" id="autoSim" title="Simulated node stream (development only - turn off when the real ESP32-C5 nodes report)" onchange="setAutoSim(this.value)">
+          <option value="0">Simulation: off</option><option value="10">Simulation: 10 s</option><option value="20">Simulation: 20 s</option><option value="60">Simulation: 60 s</option></select>
+        <button class="btn ghost" onclick="eventForm()" title="Inject a labelled degradation event into the simulated nodes">
+          <svg><use href="#i-bolt"/></svg><span>Inject event</span></button>
+        <button class="btn primary" onclick="simTick()" title="One simulated measurement round from every node">
+          <svg><use href="#i-radar"/></svg><span>Simulated round</span></button>
+      </div>
+    </header>
+
+    <div class="boot" id="bootBanner" hidden></div>
+
+    <div class="content">
+
+      <!-- ======================================================== OVERVIEW -->
+      <section class="page active" id="page-overview">
+        <div class="posture" id="posture"></div>
+        <div class="kpis" id="kpis"></div>
+
+        <div class="grid-overview">
+          <div class="card map-card">
+            <div class="card-head">
+              <div><div class="eyebrow">STUDY SITE</div><h2>CSUCC Atheneum, sensing nodes &amp; server</h2></div>
+              <div class="map-tools" id="mapTools"></div>
+            </div>
+            <div class="map-wrap">
+              <div id="campusMap" class="map"></div>
+              <div class="map-legend">
+                <div><i class="lg-sensor"></i>Node · normal <small>ESP32-C5</small></div>
+                <div><i class="lg-est rogue"></i>Node · degraded</div>
+                <div><i class="lg-est evil"></i>Node · offline</div>
+                <div><i class="lg-registered"></i>Server <small>laptop / desktop (wired)</small></div>
+                <div><i class="lg-radius"></i>Atheneum (approximate)</div>
+              </div>
+              <div class="map-hint">Click a node or the site marker for its latest readings</div>
+              <div class="map-note" id="mapNote">The Atheneum position is approximate until confirmed on the map.</div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-head"><div><div class="eyebrow">NODE HEALTH</div><h2>Latest readings per node</h2></div>
+                <button class="btn tiny" onclick="openPage('nodes')">Manage</button></div>
+              <div class="node-cards" id="nodeCards"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><div><div class="eyebrow">ALERT FEED</div><h2>Recent degradation alerts</h2></div>
+                <button class="btn tiny" onclick="openPage('alerts')">All</button></div>
+              <div class="feed" id="feed"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card"><div class="card-head"><div><div class="eyebrow">FORECAST WATCH</div><h2>Predicted degradation · next 24 h</h2></div>
+            <button class="btn tiny" onclick="openPage('forecast')">Forecasts</button></div><div id="predBox"></div></div>
+          <div class="card"><div class="eyebrow">PROCESSING PIPELINE</div><h2>Node → decision flow</h2><div class="pipeline" id="pipeline"></div></div>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div class="eyebrow">ANOMALY DETECTION</div><h2>Model status</h2><div id="mlMini"></div></div>
+          <div class="card"><div class="eyebrow">FORECASTING</div><h2>Model status</h2><div id="fcMini"></div></div>
+          <div class="card"><div class="eyebrow">COVERAGE</div><h2>Per-floor estimate</h2><div id="covMini"></div></div>
+        </div>
+      </section>
+
+      <!-- ======================================================== ALERTS -->
+      <section class="page" id="page-alerts">
+        <div class="page-intro"><p>Each alert is a <b>window of abnormal behaviour</b> at one node (15-minute windows merged into episodes). The cause shown is a <b>hypothesis</b> from simple rules over the metric pattern - verify it on site before acting. Your verdicts are kept as labels for retraining.</p>
+          <a class="btn ghost" href="/api/alerts.csv"><svg><use href="#i-download"/></svg><span>Export CSV</span></a></div>
+        <div class="tabs" id="alTabs"></div>
+        <div class="toolbar">
+          <select id="alNode" onchange="renderAlerts()"><option value="">All nodes</option></select>
+          <select id="alCause" onchange="renderAlerts()"><option value="">All causes</option></select>
+          <input class="search" id="alSearch" placeholder="Search note, node, cause…" oninput="renderAlerts()">
+          <span class="muted" id="alCount"></span>
+        </div>
+        <div class="card flush"><div class="table-wrap"><table class="table" id="alTable"></table></div></div>
+      </section>
+
+      <!-- ======================================================== SERIES -->
+      <section class="page" id="page-series">
+        <div class="page-intro"><p>Raw measurements from the nodes (RSSI, latency, loss, throughput, neighbours) with detected alert windows shaded. Relative indicators only - throughput tests measure the user-experience path, not link capacity.</p></div>
+        <div class="card">
+          <div class="toolbar tight">
+            <select id="tsMetric" onchange="loadSeries()"></select>
+            <select id="tsRange" onchange="loadSeries()"><option value="6">Last 6 h</option><option value="24" selected>Last 24 h</option><option value="72">Last 3 days</option><option value="168">Last 7 days</option><option value="720">Last 30 days</option></select>
+            <div class="chips" id="tsNodes"></div>
+            <label class="check"><input type="checkbox" id="tsShade" checked onchange="loadSeries()"> Shade alerts</label>
+            <label class="check"><input type="checkbox" id="tsThr" checked onchange="loadSeries()"> Threshold</label>
+          </div>
+          <div class="chart-box"><canvas id="tsChart"></canvas></div>
+          <div class="chart-legend" id="tsLegend"></div>
+        </div>
+        <div class="toolbar">
+          <select id="obsNode" onchange="loadRecords()"><option value="">All nodes</option></select>
+          <select id="obsSource" onchange="loadRecords()"><option value="">All sources</option><option>ESP32</option><option>SIMULATED</option></select>
+          <select id="obsLimit" onchange="loadRecords()"><option>100</option><option selected>250</option><option>1000</option></select>
+          <a class="btn ghost" href="/api/measurements.csv"><svg><use href="#i-download"/></svg><span>Export all records</span></a>
+          <span class="muted" id="obsCount"></span>
+        </div>
+        <div class="card flush"><div class="table-wrap"><table class="table mono-cells" id="obsTable"></table></div></div>
+      </section>
+
+      <!-- ======================================================== FORECAST -->
+      <section class="page" id="page-forecast">
+        <div class="page-intro"><p>Hourly per-node forecasts for the next 24 hours. Three models are compared on a chronological hold-out period; the one with the lowest validation 24-hour RMSE is deployed for each node and metric. The band is ±1.64 × test RMSE (an approximate 90 % interval), not a guarantee.</p></div>
+        <div class="card">
+          <div class="toolbar tight">
+            <select id="fcNode" onchange="loadForecast()"></select>
+            <select id="fcMetric" onchange="loadForecast()"></select>
+            <button class="btn" onclick="mlTrainForecast()">Retrain forecasts</button>
+            <span class="muted" id="fcInfo"></span>
+          </div>
+          <div class="chart-box"><canvas id="fcChart"></canvas></div>
+          <div class="chart-legend" id="fcLegend"></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="eyebrow">MODEL COMPARISON</div><h2 id="fcCmpTitle">Held-out accuracy</h2><div id="fcCmp"></div></div>
+          <div class="card flush"><div class="card-head pad"><div><div class="eyebrow">PREDICTED DEGRADATION</div><h2>Threshold crossings · next 24 h</h2></div></div>
+            <div class="table-wrap"><table class="table" id="fcPred"></table></div></div>
+        </div>
+      </section>
+
+      <!-- ======================================================== PLACEMENT -->
+      <section class="page" id="page-placement">
+        <div class="page-intro"><p>Estimate the signal field from a site survey, find blind spots (RSSI below τ) and compare <b>greedy</b> and <b>genetic-algorithm</b> search for where to add access points: maximise F(A) = C<sub>τ</sub>(A) − λ·|A<sub>new</sub>|. Output is <b>advisory</b> - a recommendation to validate on site, never an automatic change.</p></div>
+        <div class="tabs" id="floorTabs"></div>
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-head"><div><div class="eyebrow" id="plEyebrow">COVERAGE MAP</div><h2 id="plTitle">Signal estimate</h2></div>
+              <div class="map-tools" id="plTools"></div></div>
+            <div class="chart-box tall"><canvas id="plCanvas"></canvas></div>
+            <div class="rssi-scale" id="plScale"></div>
+            <div class="note sim" id="plNote"></div>
+          </div>
+          <div class="stack">
+            <div class="card"><div class="eyebrow">OPTIMIZATION</div><h2>Where should new APs go?</h2>
+              <div class="form-grid" id="plForm"></div>
+              <div class="btn-row"><button class="btn primary" onclick="runOptimize()">Run greedy + GA</button><button class="btn ghost" onclick="plShowAfter(false)">Show current</button></div>
+              <div id="plResult"></div></div>
+            <div class="card"><div class="eyebrow">SITE SURVEY</div><h2>Signal samples</h2>
+              <p class="muted" id="plSurveyInfo"></p>
+              <div class="btn-row"><button class="btn" onclick="surveySim()">Simulate survey</button>
+                <label class="btn ghost file-btn">Import CSV<input type="file" accept=".csv" onchange="surveyImport(this)"></label>
+                <button class="btn ghost" onclick="surveyClear()">Clear</button></div>
+              <p class="muted small">CSV columns: <span class="mono">x_m, y_m, rssi_dbm</span> (metres from the floor's top-left corner).</p></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card flush"><div class="card-head pad"><div><div class="eyebrow">SIGNAL ESTIMATORS</div><h2>5-fold cross-validated error</h2></div>
+            <button class="btn tiny" onclick="loadCompare()">Re-run</button></div><div class="table-wrap"><table class="table" id="plCompare"></table></div>
+            <p class="muted small pad-x" id="plCompareNote"></p></div>
+          <div class="card"><div class="card-head"><div><div class="eyebrow">FLOOR PLAN</div><h2>Existing APs &amp; walls</h2></div>
+            <button class="btn tiny" onclick="floorForm()">Edit plan</button></div><div id="plApList"></div></div>
+        </div>
+      </section>
+
+      <!-- ======================================================== NODES -->
+      <section class="page" id="page-nodes">
+        <div class="kpis small" id="nodeKpis"></div>
+        <div class="grid-2-1">
+          <div class="card flush">
+            <div class="card-head pad"><div><div class="eyebrow">NODE REGISTRY</div><h2>ESP32-C5 sensing nodes &amp; WiMon server</h2></div>
+              <button class="btn primary" onclick="nodeForm()">+ Register node</button></div>
+            <div class="table-wrap"><table class="table" id="nodeTable"></table></div>
+          </div>
+          <div class="stack">
+            <div class="card"><div class="eyebrow">BRING-UP CHECKLIST</div><h2>When the ESP32-C5 boards arrive</h2><div id="bringup"></div></div>
+            <div class="card"><div class="eyebrow">UPLINK</div><h2>Node → backend API</h2>
+              <p class="muted">Nodes post batched records straight to this server. Coordinates are <b>not</b> sent - they are joined from this registry.</p>
+              <pre class="code" id="uplinkCode"></pre></div>
+            <div class="card" id="rejectedCard" hidden><div class="eyebrow warn">UNREGISTERED</div><h2>Rejected uplinks</h2><div id="rejectedList"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== BUILDINGS -->
+      <section class="page" id="page-buildings">
+        <div class="grid-2-1">
+          <div class="card flush">
+            <div class="card-head pad"><div><div class="eyebrow">STUDY SITE</div><h2>Monitored site</h2></div>
+              <button class="btn primary" onclick="buildingForm()">+ Add site</button></div>
+            <div class="table-wrap"><table class="table" id="buildingTable"></table></div>
+          </div>
+          <div class="card"><div class="eyebrow">NOTE</div><h2>Position accuracy</h2>
+            <p class="muted">This study monitors a single site, the <b>CSUCC Atheneum</b> (university library). Its map position is approximate and its ground-floor plan is traced from the layout sketch with <b>estimated</b> dimensions. Open <b>Edit</b>, use <b>Pick on map</b>, and tick <i>Position confirmed</i> once verified on site; replace the plan dimensions and AP positions on the <b>Coverage &amp; AP Placement</b> page, then tick <i>Plan is measured</i>.</p></div>
+        </div>
+      </section>
+
+      <!-- ======================================================== ML -->
+      <section class="page" id="page-ml">
+        <div class="kpis small" id="mlKpis"></div>
+        <div class="grid-2">
+          <div class="card"><div class="eyebrow">DATASET</div><h2>Windowed measurements</h2><div id="mlDataset"></div></div>
+          <div class="card"><div class="eyebrow">ANOMALY DETECTION</div><h2>Isolation Forest vs. fixed thresholds</h2>
+            <p class="muted">Trained without labels on the first 70 % of the timeline; the alert threshold is tuned on the next 15 % (validation) and every metric below is computed on the last 15 % (test). Windows are compared to each node's usual level for the same hour of the week.</p>
+            <div class="field"><label>Expected anomaly share (contamination)</label><input id="mlCont" type="number" step="0.005" min="0.005" max="0.2" value="0.03"></div>
+            <div class="field"><label>Features <span class="muted" id="mlFeatHint"></span></label><div class="checks feats" id="mlFeatures"></div></div>
+            <div class="btn-row"><button class="btn primary" onclick="mlTrainAnomaly()">Train anomaly model</button><button class="btn" onclick="mlTrainForecast()">Train forecasts</button></div>
+            <div id="mlMsg" class="muted"></div></div>
+        </div>
+        <div id="mlResults"></div>
+        <div class="card flush"><div class="card-head pad"><div><div class="eyebrow">MODEL VERSIONS</div><h2>History</h2></div></div><div class="table-wrap"><table class="table" id="mlModels"></table></div></div>
+      </section>
+
+      <!-- ======================================================== STATUS -->
+      <section class="page" id="page-status">
+        <div class="status-grid" id="statusGrid"></div>
+        <div class="grid-2">
+          <div class="card flush"><div class="card-head pad"><div><div class="eyebrow">AUDIT LOG</div><h2>Administrator actions</h2></div></div><div class="table-wrap"><table class="table" id="auditTable"></table></div></div>
+          <div class="card"><div class="eyebrow">RESEARCH ALIGNMENT</div><h2>Dashboard feature → research component</h2><div id="alignBox"></div></div>
+        </div>
+      </section>
+
+      <!-- ======================================================== SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="grid-2-1">
+          <div class="card"><div class="eyebrow">THRESHOLDS &amp; PARAMETERS</div><h2>Configuration</h2>
+            <p class="muted">The degradation thresholds are <b>placeholders</b>. Replace them with values justified by the baseline survey (for example, percentiles of normal operation) before drawing conclusions.</p>
+            <div class="form-grid" id="settingsForm"></div>
+            <button class="btn primary" onclick="saveSettings()">Save settings</button></div>
+          <div class="stack">
+            <div class="card"><div class="eyebrow">SIMULATION</div><h2>Demo data</h2>
+              <p class="muted">Simulated data lets you develop and demonstrate the dashboard before the hardware arrives. It is synthetic, tagged <span class="badge sim">SIMULATED</span>, and is <b>not a CSUCC result</b>.</p>
+              <div class="btn-col">
+                <button class="btn" onclick="regenDemo()">Regenerate 35 days of simulated history</button>
+                <button class="btn" onclick="clearData('simulated')">Remove all simulated data (go live)</button></div></div>
+            <div class="card danger-zone"><div class="eyebrow warn">DATA MANAGEMENT</div><h2>Clear data</h2>
+              <div class="btn-col">
+                <button class="btn" onclick="clearData('measurements')">Clear all measurements &amp; alerts</button>
+                <button class="btn" onclick="clearData('models')">Clear trained models</button>
+                <button class="btn danger" onclick="clearData('all')">Full reset (incl. registry)</button></div></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ DRAWER / MODAL -->
+<div class="scrim" id="scrim" onclick="closeDrawer();closeModal()"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"><div id="drawerBody"></div></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-card" id="modalCard"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script>window.WIMON = {version: "{{ version }}", title: {{ research_title|tojson }}, campus: {{ campus|tojson }}};</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/core.js"></script>
+<script src="/static/overview.js"></script>
+<script src="/static/analysis.js"></script>
+<script src="/static/network.js"></script>
+<script src="/static/start.js"></script>
+</body>
+</html>

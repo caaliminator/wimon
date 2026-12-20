@@ -1,0 +1,34 @@
+=== ANOMALY (test split), mean ± SD over simulator seeds [7, 11, 23, 42, 101]
+seed 7: test labels {'CONGESTION': 33, 'UPSTREAM': 21, 'AP_OFF': 18}  F1 Fixed thresholds=0.832, Z-score of deviations=0.979, Isolation Forest=0.825
+seed 11: test labels {'UPSTREAM': 84, 'CONGESTION': 14, 'INTERFERENCE': 11, 'AP_OFF': 6}  F1 Fixed thresholds=0.703, Z-score of deviations=0.915, Isolation Forest=0.820
+seed 23: test labels {'UPSTREAM': 51, 'INTERFERENCE': 40, 'AP_OFF': 18, 'CONGESTION': 8}  F1 Fixed thresholds=0.828, Z-score of deviations=0.946, Isolation Forest=0.890
+seed 42: test labels {'UPSTREAM': 45, 'INTERFERENCE': 37, 'CONGESTION': 32}  F1 Fixed thresholds=0.707, Z-score of deviations=0.940, Isolation Forest=0.758
+seed 101: test labels {'UPSTREAM': 60, 'CONGESTION': 27, 'AP_OFF': 24, 'INTERFERENCE': 9}  F1 Fixed thresholds=0.663, Z-score of deviations=0.961, Isolation Forest=0.700
+Fixed thresholds (baseline)         F1 0.747 ± 0.078  [0.663–0.832] | P 0.970 ± 0.014  [0.955–0.984] | R 0.612 ± 0.102  [0.500–0.722]
+Z-score of deviations (baseline)    F1 0.948 ± 0.024  [0.915–0.979] | P 1.000 ± 0.000  [1.000–1.000] | R 0.902 ± 0.043  [0.843–0.958]
+Isolation Forest                    F1 0.799 ± 0.072  [0.700–0.890] | P 0.851 ± 0.023  [0.825–0.875] | R 0.762 ± 0.130  [0.583–0.932]
+best-F1 detector per seed: ['Z-score of deviations (baseline)', 'Z-score of deviations (baseline)', 'Z-score of deviations (baseline)', 'Z-score of deviations (baseline)', 'Z-score of deviations (baseline)']
+AP_OFF       seeds=4 n=[18, 6, 18, 24]  IF 1.000 ± 0.000  [1.000–1.000]  fixed 1.000 ± 0.000  [1.000–1.000]  z 0.920 ± 0.074  [0.833–1.000]
+CONGESTION   seeds=5 n=[33, 14, 8, 32, 27]  IF 0.809 ± 0.156  [0.630–1.000]  fixed 0.910 ± 0.052  [0.875–1.000]  z 0.955 ± 0.052  [0.875–1.000]
+UPSTREAM     seeds=5 n=[21, 84, 51, 45, 60]  IF 0.647 ± 0.261  [0.333–0.905]  fixed 0.206 ± 0.174  [0.022–0.393]  z 0.869 ± 0.064  [0.800–0.952]
+INTERFERENCE seeds=4 n=[11, 40, 37, 9]  IF 0.967 ± 0.051  [0.892–1.000]  fixed 0.986 ± 0.027  [0.946–1.000]  z 0.904 ± 0.017  [0.889–0.925]
+
+=== FORECAST, mean ± SD over seeds
+Seasonal naive     mae1 0.876 ± 0.050  [0.802–0.928]  rmse1 1.911 ± 0.220  [1.622–2.165]  maeH 0.881 ± 0.049  [0.812–0.932]  rmseH 1.930 ± 0.222  [1.657–2.189]  wins [2, 3, 4, 1, 0]
+Random Forest      mae1 0.649 ± 0.027  [0.613–0.690]  rmse1 1.280 ± 0.121  [1.107–1.407]  maeH 0.741 ± 0.054  [0.677–0.827]  rmseH 1.527 ± 0.189  [1.314–1.784]  wins [4, 6, 6, 5, 6]
+Gradient Boosting  mae1 0.645 ± 0.029  [0.608–0.687]  rmse1 1.316 ± 0.109  [1.143–1.421]  maeH 0.727 ± 0.067  [0.659–0.818]  rmseH 1.556 ± 0.209  [1.284–1.823]  wins [9, 6, 5, 9, 9]
+  Random Forest mae1 reduction vs naive: 0.258 ± 0.027  [0.235–0.299]
+  Random Forest maeH reduction vs naive: 0.159 ± 0.041  [0.104–0.219]
+  Gradient Boosting mae1 reduction vs naive: 0.263 ± 0.029  [0.239–0.303]
+  Gradient Boosting maeH reduction vs naive: 0.176 ± 0.039  [0.114–0.220]
+
+=== SURVEY variance (survey seeds)
+Plan-aware log-distance      RMSE 3.323 ± 0.398  [2.810–3.815]
+Random Forest                RMSE 4.517 ± 0.560  [3.974–5.406]
+Log-distance (no walls)      RMSE 7.021 ± 0.589  [6.384–7.638]
+IDW (k=8, p=2)               RMSE 6.789 ± 0.613  [5.940–7.595]
+wall-term gain (dB): 3.698 ± 0.886  [2.569–4.828]
+greedy==exhaustive: [True, False, False, False, False]  ga==exhaustive: [True, True, True, True, True]
+baseline cov: [0.821, 0.812, 0.795, 0.804, 0.804]  greedy cov: [1.0, 0.991, 0.991, 0.991, 0.991]
+truth greedy: [0.991, 0.991, 0.991, 0.991, 0.991]  truth ga: [0.991, 1.0, 1.0, 1.0, 1.0]
+params n: [3.13, 3.14, 3.22, 3.14, 2.92]  k: [0.92, 0.98, 1.05, 1.04, 0.98]
